@@ -1,26 +1,252 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #06080f;
+  --surface: #0b0e18;
+  --foreground: #e9edf5;
+  --pitch: #00ff87;
+  --pitch-dim: #00c96b;
+  --gold: #ffc94d;
+  --vio: #a78bfa;
+  --muted: #8b93a7;
+  --danger: #ff5d73;
+  --card: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(255, 255, 255, 0.09);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-pitch: var(--pitch);
+  --color-pitch-dim: var(--pitch-dim);
+  --color-gold: var(--gold);
+  --color-vio: var(--vio);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-disp), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--pitch);
+  color: #06080f;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* glassmorphism card */
+.glass {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 1rem;
+}
+
+.glass-hover {
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.glass-hover:hover {
+  border-color: rgba(0, 255, 135, 0.35);
+  box-shadow: 0 0 32px rgba(0, 255, 135, 0.08);
+  transform: translateY(-2px);
+}
+
+/* gradient headline text */
+.text-grad-pitch {
+  background: linear-gradient(100deg, #00ff87 0%, #61ffc1 45%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-grad-gold {
+  background: linear-gradient(100deg, #ffc94d 0%, #ffe8ad 50%, #ffc94d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* subtle film grain over everything */
+.noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* stadium glow blobs for page backdrops */
+.stadium-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(600px 360px at 12% -5%, rgba(0, 255, 135, 0.07), transparent 65%),
+    radial-gradient(700px 420px at 90% 0%, rgba(167, 139, 250, 0.08), transparent 65%),
+    radial-gradient(900px 500px at 50% 110%, rgba(255, 201, 77, 0.05), transparent 70%);
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-y {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 16px rgba(0, 255, 135, 0.18); }
+  50% { box-shadow: 0 0 36px rgba(0, 255, 135, 0.38); }
+}
+.pulse-glow {
+  animation: pulse-glow 2.6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@keyframes ticker-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.ticker-pop {
+  animation: ticker-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* perforated ticket edge for auth cards */
+.ticket-edge {
+  position: relative;
+}
+.ticket-edge::before,
+.ticket-edge::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--background);
+  border: 1px solid var(--card-border);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ticket-edge::before { left: -12px; }
+.ticket-edge::after { right: -12px; }
+
+/* ---------- landing page kit ---------- */
+
+/* stadium LED ticker */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* giant ghost type behind the hero */
+.text-outline {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.07);
+  color: transparent;
+  user-select: none;
+}
+
+/* passport-style entry stamp */
+.stamp {
+  display: inline-block;
+  border: 1.5px dashed rgba(255, 201, 77, 0.55);
+  color: var(--gold);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transform: rotate(-2.5deg);
+}
+
+/* fake barcode for the matchday slip */
+.barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 2px,
+    transparent 2px 5px,
+    currentColor 5px 6px,
+    transparent 6px 8px,
+    currentColor 8px 12px,
+    transparent 12px 14px,
+    currentColor 14px 15px,
+    transparent 15px 19px
+  );
+}
+
+/* torn thermal-paper edge */
+.tear-bottom {
+  height: 9px;
+  background-image:
+    linear-gradient(45deg, transparent 75%, var(--paper, #f4efe2) 0),
+    linear-gradient(-45deg, transparent 75%, var(--paper, #f4efe2) 0);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 0;
+  background-repeat: repeat-x;
+}
+
+/* slow ambient drift for floodlight glows */
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -16px, 0) scale(1.05); }
+}
+.drift {
+  animation: drift 9s ease-in-out infinite;
+}
+
+/* number input cleanup for score steppers */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
