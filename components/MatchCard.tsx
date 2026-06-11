@@ -13,6 +13,7 @@ import {
 } from "@/lib/format";
 import TeamBlock from "@/components/TeamBlock";
 import Countdown from "@/components/Countdown";
+import LockedPrediction from "@/components/LockedPrediction";
 import { STAGE_INFO } from "@/lib/constants";
 import { TIER_LABELS, type Tier } from "@/lib/scoring";
 
@@ -210,6 +211,8 @@ export default function MatchCard({
           })}
         </div>
       )}
+
+      {locked && !finished && <LockedPrediction match={match} prediction={prediction} />}
 
       {/* footer row: banker + save, or the receipt */}
       {finished ? (
